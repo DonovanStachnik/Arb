@@ -1,0 +1,73 @@
+# Arbitrage System Configuration
+# Copy this file to config.yaml and customize settings
+
+# API Settings
+api:
+  kalshi:
+    email: "your_email@example.com"
+    password: "your_password"
+    base_url: "https://trading-api.kalshi.com"
+    rate_limit: 1
+
+  polymarket:
+    graphql_url: "https://gamma-api.polymarket.com/query"
+    clob_url: "https://clob.polymarket.com"
+    rate_limit: 2
+
+# Scanning Settings
+scanning:
+  interval_seconds: 30
+  categories:
+    - basketball
+    - football
+    - baseball
+    - soccer
+    - mma
+    - politics
+  max_days_until_close: 30
+  skip_live_markets: false
+
+# Matching Settings
+matching:
+  text_similarity_threshold: 0.85
+  structural_similarity_threshold: 0.80
+  min_match_confidence: 0.90
+  auto_accept_threshold: 0.95
+
+# Arbitrage Settings
+arbitrage:
+  min_profit_dollars: 10
+  min_roi_percent: 1.0
+  max_roi_percent: 50
+  default_bankroll: 1000
+  max_position_size: 500
+  max_price_staleness_seconds: 60
+  min_liquidity_multiple: 2
+  max_spread_percent: 5
+
+# Alert Settings
+alerts:
+  discord:
+    enabled: false
+    webhook_url: "https://discord.com/api/webhooks/YOUR_WEBHOOK"
+    min_roi_to_alert: 1.0
+
+  console:
+    enabled: true
+    color_output: true
+
+  cooldown_same_event_minutes: 15
+  max_alerts_per_hour: 20
+
+# Database
+database:
+  path: "data/arbitrage.db"
+  save_all_snapshots: false
+  retention_days: 90
+
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/arbitrage.log"
+  max_size_mb: 100
+  backup_count: 5
